@@ -639,7 +639,14 @@
       if (checkpointOwed() && nb && !nb.hidden) nb.textContent = "🧠 Trivia checkpoint, then next level";
     }, 0);
     if (!collected[b.id]) { collected[b.id] = new Date().toISOString(); saveWallet(); }
-    revealProgress[b.id] = 0;                          // keep it grey until the bloom plays
+    // Play Next Level can unlock several buildings without returning to the map.
+    // Finish the previous pending reveal first; otherwise its 0% mask remains grey
+    // forever when pendingReveal is replaced by the next building.
+    if (pendingReveal && pendingReveal.id !== b.id) {
+      delete revealProgress[pendingReveal.id];
+      pendingReveal = null;
+    }
+    revealProgress[b.id] = 0;                          // animate when the map is next visible
     pendingReveal = b;
     renderMapColour();
     if (rewardSlot) {
