@@ -50,9 +50,19 @@
     return unlocked.map(b => {
       const s = scaleFor(b);
       if (s <= 0) return null;
-      const c = centre(b);
-      const rx = (b.width * 0.95 * s).toFixed(2), ry = (b.height * 1.05 * s).toFixed(2);
-      return `radial-gradient(${rx}% ${ry}% at ${c.x}% ${c.y}%, #000 0 58%, rgb(0 0 0 / 55%) 78%, transparent 100%)`;
+      // Reveal masks aligned to the actual footprints in campus-map-uvic-v2.png.
+      // Keep each mask centred on its building so nearby grey trees and pathways
+      // are not unintentionally revealed.
+      const artworkRegions = {
+        maclaurin: { x: 24.5, y: 57.5, rx: 13.5, ry: 8.5 },
+        bob:       { x: 68.5, y: 69.0, rx: 10.5, ry: 9.0 },
+        ecss:      { x: 49.0, y: 83.5, rx: 17.0, ry: 12.5 }
+      };
+      const region = artworkRegions[b.id];
+      const c = region ? { x: region.x, y: region.y } : centre(b);
+      const rx = ((region ? region.rx : b.width * 0.95) * s).toFixed(2);
+      const ry = ((region ? region.ry : b.height * 1.05) * s).toFixed(2);
+      return `radial-gradient(${rx}% ${ry}% at ${c.x}% ${c.y}%, #000 0 78%, rgb(0 0 0 / 55%) 92%, transparent 100%)`;
     }).filter(Boolean).join(",") || "linear-gradient(transparent, transparent)";
   }
 
@@ -578,7 +588,11 @@
   function afterReveal(b) {
     const next = api.nextUnsolved(b.level);
     const guide = () => { if (next && mapIsVisible()) api.travelTo(next); };
-    if (tourSeen || !mapIsVisible()) { setTimeout(guide, 350); return; }
+    const firstLevelReturn = b.level === 1 && api.unlockedCount() === 1;
+    if ((tourSeen && !firstLevelReturn) || !mapIsVisible()) { setTimeout(guide, 350); return; }
+    // First Level 1 return always triggers the three-step map tour, even if an older
+    // saved tutorial flag exists from a previous build/session.
+    if (firstLevelReturn) tourSeen = false;
     // First time back on the map: a three-step tour of what the map is for (playtest fix).
     showTip(spotFor(b), `${b.name} is back in colour! Tap any unlocked building to read its information, which also holds your trivia answers.`, 1, 3, () =>
       showTip(triviaBtn, `Each building you unlock comes with one trivia question. Answer it to earn 💡 +1 hint for harder puzzles.`, 2, 3, () => {
@@ -597,10 +611,12 @@
     setTimeout(() => {
       renderTriviaBtn();
       // First solve: steer players to the map once, so they see what it offers (playtest: players never opened it).
-      if (!tourSeen) {
+      if (b.level === 1) {
         const nb = document.getElementById("win-next-button"), mb = document.getElementById("win-map-button");
+        const actions = document.querySelector("#win-modal .win-actions");
+        if (actions) actions.querySelectorAll("button").forEach(button => { button.hidden = button.id !== "win-map-button"; });
         if (nb) nb.hidden = true;
-        if (mb) { mb.textContent = "🗺️ See your campus map"; mb.classList.add("gold"); }
+        if (mb) { mb.hidden = false; mb.textContent = "🗺️ View in map"; mb.classList.add("gold"); }
       } else {
         const mb = document.getElementById("win-map-button");
         if (mb) { mb.textContent = "View in map"; mb.classList.remove("gold"); }

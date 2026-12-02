@@ -122,7 +122,7 @@
           photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-dsb-720x405.jpg", "Exterior of the David Strong Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/david-strong.php")
         },
         {
-          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 29.5, top: 50.8, width: 11.2, height: 12.7, labelTop: 118,
+          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 18.5, top: 50.5, width: 17.5, height: 15.5, labelTop: 118,
           answer: "education",
           answers: ["education"],
           clues: [
@@ -1293,9 +1293,17 @@
             : `You completed Level ${activeBuilding.level} and unlocked this building on your UVic campus map. Your hint inventory is full (${hints}/3).`;
           const nextButton = document.getElementById("win-next-button");
           const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
-          // The first completion is a small onboarding moment: offer only Map, Trivia, and Passport.
+          // Level 1 is a forced map-onboarding step: the only available action is View in map.
           nextButton.hidden = !nextUnsolved || activeBuilding.level === 1;
           if (nextUnsolved) nextButton.textContent = `Play next: ${nextUnsolved.name}`;
+          const winActions = document.querySelector("#win-modal .win-actions");
+          if (winActions) {
+            winActions.querySelectorAll("button").forEach(button => {
+              button.hidden = activeBuilding.level === 1 && button.id !== "win-map-button";
+            });
+            const mapButton = document.getElementById("win-map-button");
+            if (mapButton) { mapButton.hidden = false; mapButton.textContent = "View in map"; }
+          }
           openModal(winModal);
         } else {
           // Near-miss feedback (playtest finding): show which letters are already in the right spot

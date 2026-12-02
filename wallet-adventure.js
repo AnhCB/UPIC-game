@@ -52,9 +52,19 @@
     return unlocked.map(b => {
       const s = scaleFor(b);
       if (s <= 0) return null;
-      const c = centre(b);
-      const rx = (b.width * 0.95 * s).toFixed(2), ry = (b.height * 1.05 * s).toFixed(2);
-      return `radial-gradient(${rx}% ${ry}% at ${c.x}% ${c.y}%, #000 0 58%, rgb(0 0 0 / 55%) 78%, transparent 100%)`;
+      // Reveal masks aligned to the actual footprints in campus-map-uvic-v2.png.
+      // Keep each mask centred on its building so nearby grey trees and pathways
+      // are not unintentionally revealed.
+      const artworkRegions = {
+        maclaurin: { x: 24.5, y: 57.5, rx: 13.5, ry: 8.5 },
+        bob:       { x: 68.5, y: 69.0, rx: 10.5, ry: 9.0 },
+        ecss:      { x: 49.0, y: 83.5, rx: 17.0, ry: 12.5 }
+      };
+      const region = artworkRegions[b.id];
+      const c = region ? { x: region.x, y: region.y } : centre(b);
+      const rx = ((region ? region.rx : b.width * 0.95) * s).toFixed(2);
+      const ry = ((region ? region.ry : b.height * 1.05) * s).toFixed(2);
+      return `radial-gradient(${rx}% ${ry}% at ${c.x}% ${c.y}%, #000 0 78%, rgb(0 0 0 / 55%) 92%, transparent 100%)`;
     }).filter(Boolean).join(",") || "linear-gradient(transparent, transparent)";
   }
 
