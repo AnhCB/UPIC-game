@@ -14,7 +14,7 @@
       <div class="menu-wrap">
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">⋯</button>
         <div id="menu-panel" class="menu-panel" role="menu" hidden>
-          <button type="button" role="menuitem" data-page="rules">How to play</button>
+          <button id="how-to-play-button" type="button" role="menuitem">How to play</button>
           <button id="settings-open" type="button" role="menuitem">Settings · Audio</button>
           <button id="reset-map" class="reset-progress" type="button" role="menuitem">Reset map progress</button>
         </div>
@@ -236,7 +236,7 @@
         <input id="effects-toggle" type="checkbox" checked>
       </label>
       <label class="setting-row" for="music-toggle">
-        <span><strong>Ambient music</strong><small>A gentle background tone while you play</small></span>
+        <span><strong>Background music</strong><small>A soft, playful campus-adventure melody</small></span>
         <input id="music-toggle" type="checkbox">
       </label>
       <p id="audio-status" class="audio-status" aria-live="polite">Sound effects on · Music off</p>
@@ -258,7 +258,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=checkpoint-6" defer></script>
+  <script src="script.js?v=checkpoint-7" defer></script>
   <script src="wallet.js?v=checkpoint-6" defer></script>
   <script src="discovery.js?v=checkpoint-6" defer></script>
   <script src="rewards.js?v=avatar-shop-2" defer></script>

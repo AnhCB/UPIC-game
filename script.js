@@ -33,8 +33,9 @@
       }
 
       let audioContext = null;
-      let musicOscillators = [];
       let musicGain = null;
+      let musicLoopTimer = null;
+      let musicLoopActive = false;
 
       let hints = 3;
       let activeBuilding = null;
@@ -69,13 +70,9 @@
       const tourBackdrop = document.getElementById("tour-backdrop");
       const tourCard = document.getElementById("tour-card");
       const tourSteps = [
-        { selector: "#clue-grid", icon: "👀", title: "Study the pictures", copy: "Look closely at all four clues. They share one word or idea." },
-        { selector: "#letter-slots", icon: "🧩", title: "Build your answer", copy: "Your letters fill these slots. Tap a filled slot to remove that letter." },
-        { selector: "#fake-keyboard", icon: "⌨️", title: "Choose letter tiles", copy: "Tap the randomized letters to spell your answer. The game checks it automatically." },
-        { selector: "#hint-button", icon: "💡", title: "Need a hint?", copy: "Use one of your three hints to reveal a letter. Solve the level to refill them." },
-        { selector: "#swap-button", icon: "🔄", title: "Swap the pictures", copy: "Switch between the first four and the other four real-photo clues. The answer stays the same." },
-        { selector: ".back-button", icon: "🗺️", title: "Return to the map", copy: "Use this button to leave the puzzle and go back to campus." },
-        { selector: "#game-help-button", icon: "❔", title: "Replay this guide", copy: "You can open this walkthrough again any time with the question-mark button." }
+        { selector: "#clue-grid", icon: "👀", title: "1. Look at the pictures", copy: "Study all four picture clues. They share one word or idea." },
+        { selector: "#letter-slots", icon: "🧩", title: "2. Build the word", copy: "Tap the letter tiles to fill the answer slots. Tap a filled slot to remove a letter." },
+        { selector: "#hint-button", icon: "💡", title: "3. Use your tools", copy: "You start with three hints. Swap pictures for a fresh set of clues, or use a hint to reveal a letter." }
       ];
       let tourStepIndex = 0;
       const mapNodes = document.getElementById("map-nodes");
@@ -549,6 +546,21 @@
         console.warn("U-pic will start at Level 1; browser storage is unavailable.", error);
       }
 
+      // Enforce sequential progression even if an older save contains skipped levels.
+      function normalizeSequentialProgress() {
+        const highest = Math.max(0, ...unlockedLevels);
+        const normalized = new Set();
+        for (let level = 1; level <= highest; level += 1) {
+          if (unlockedLevels.has(level)) normalized.add(level);
+          else break;
+        }
+        if (normalized.size !== unlockedLevels.size) {
+          unlockedLevels = normalized;
+          saveProgress();
+        }
+      }
+      normalizeSequentialProgress();
+
       // Hints and map-discovery rewards persist independently of level progression.
       function saveHintState() {
         try {
@@ -632,9 +644,10 @@
       function startLevel(level) {
         const building = buildings.find(item => item.level === level);
         const highestUnlocked = Math.max(0, ...unlockedLevels);
-        // Free route (playtest upgrade): any building can be played in any order.
-        if (!building) {
-          console.warn(`U-pic cannot start locked Level ${level}.`);
+        const nextLevel = highestUnlocked + 1;
+        // New levels must be completed in order; previously completed levels may be replayed.
+        if (!building || (!unlockedLevels.has(level) && level !== nextLevel)) {
+          console.warn(`Complete Level ${nextLevel} before starting Level ${level}.`);
           return;
         }
         // Campus trivia is optional and never blocks starting another level.
@@ -692,11 +705,13 @@
             ? building.description
             : `🔒 Building information is locked. Solve the ${building.name} picture puzzle to reveal its description and facts.`;
         const nextPlayableLevel = Math.max(0, ...unlockedLevels) + 1;
-        const canPlay = true; // free route: every building is playable
+        const canPlay = buildingUnlocked || building.level === nextPlayableLevel;
         playButton.textContent = unlockedLevels.has(building.level)
           ? `▶  Replay Level ${building.level}`
           : `▶  Play Level ${building.level}`;
-        playButton.hidden = !arrived || !canPlay;
+        playButton.hidden = !arrived;
+        playButton.disabled = !canPlay;
+        if (!canPlay) playButton.textContent = `🔒 Complete Level ${nextPlayableLevel} first`;
         detailsButton.hidden = !arrived || !buildingUnlocked;
         detailsButton.textContent = "Building information";
         document.getElementById("treasure-search-button").hidden = !arrived;
@@ -987,10 +1002,54 @@
 
       function renderMap() {
         mapNodes.innerHTML = "";
-        const nextPlayableLevel = Math.max(0, ...unlockedLevels) + 1;
+
+        // Draw a readable route only through the consecutive completed levels.
+        // Keep every waypoint inside the map artwork, clear of the information bar below.
+        const mapSvgNS = "http://www.w3.org/2000/svg";
+        const routeLayer = document.createElementNS(mapSvgNS, "svg");
+        routeLayer.setAttribute("class", "map-route-layer");
+        routeLayer.setAttribute("viewBox", "0 0 1000 667");
+        routeLayer.setAttribute("preserveAspectRatio", "none");
+        routeLayer.setAttribute("aria-hidden", "true");
+        const completedInOrder = [...buildings]
+          .filter(building => unlockedLevels.has(building.level))
+          .sort((a, b) => a.level - b.level);
+        const points = completedInOrder.map(building => ({
+          x: (building.left + building.width / 2) * 10,
+          y: Math.min((building.top + building.height + 2.2) * (667 / 100), 545)
+        }));
+        if (points.length > 1) {
+          let route = `M ${points[0].x} ${points[0].y}`;
+          for (let i = 1; i < points.length; i += 1) {
+            const previous = points[i - 1];
+            const current = points[i];
+            const midX = (previous.x + current.x) / 2;
+            const midY = (previous.y + current.y) / 2;
+            route += ` Q ${midX} ${previous.y}, ${midX} ${midY} T ${current.x} ${current.y}`;
+          }
+          const outline = document.createElementNS(mapSvgNS, "path");
+          outline.setAttribute("d", route);
+          outline.setAttribute("class", "map-milestone-outline");
+          routeLayer.appendChild(outline);
+          const path = document.createElementNS(mapSvgNS, "path");
+          path.setAttribute("d", route);
+          path.setAttribute("class", "map-milestone-path");
+          routeLayer.appendChild(path);
+        }
+        points.forEach(point => {
+          const sparkle = document.createElementNS(mapSvgNS, "circle");
+          sparkle.setAttribute("cx", point.x);
+          sparkle.setAttribute("cy", point.y);
+          sparkle.setAttribute("r", "6");
+          sparkle.setAttribute("class", "map-milestone-sparkle");
+          routeLayer.appendChild(sparkle);
+        });
+        mapNodes.appendChild(routeLayer);
+
         buildings.forEach(building => {
           const isUnlocked = unlockedLevels.has(building.level);
-          const isPlayable = !isUnlocked; // free route: every locked building is playable
+          const nextLevelToPlay = Math.max(0, ...unlockedLevels) + 1;
+          const isPlayable = !isUnlocked && building.level === nextLevelToPlay;
           const button = document.createElement("button");
           button.type = "button";
           const hasExplorationReward = exploredRewardBuildings.has(building.id);
@@ -999,7 +1058,7 @@
           button.style.top = `${building.top}%`;
           button.style.width = `${building.width}%`;
           button.style.height = `${building.height}%`;
-          button.style.setProperty("--label-top", `${building.labelTop}%`);
+          button.style.setProperty("--label-top", building.id === "ecss" ? "64%" : "82%");
           button.setAttribute("aria-label", isUnlocked
             ? `Level ${building.level}, ${building.name}, unlocked. Select to travel there.`
             : isPlayable ? `Level ${building.level}, available to play.` : `Level ${building.level}, locked`);
@@ -1054,6 +1113,54 @@
         oscillator.stop(context.currentTime + duration);
       }
 
+      function scheduleMusicNote(context, frequency, startAt, duration, volume, waveform = "sine") {
+        const oscillator = context.createOscillator();
+        const envelope = context.createGain();
+        oscillator.type = waveform;
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        envelope.gain.setValueAtTime(0.0001, startAt);
+        envelope.gain.exponentialRampToValueAtTime(volume, startAt + 0.045);
+        envelope.gain.setValueAtTime(volume * 0.72, startAt + Math.max(0.06, duration * 0.55));
+        envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+        oscillator.connect(envelope);
+        envelope.connect(musicGain);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + duration + 0.03);
+      }
+
+      function scheduleCampusMusicLoop() {
+        if (!musicLoopActive || !audioContext || !musicGain) return;
+        const context = audioContext;
+        const start = context.currentTime + 0.12;
+        const beat = 0.58; // relaxed, gentle 103 BPM feel
+        const bar = beat * 4;
+        // Original four-bar progression: Cmaj7, G, Am7, Fmaj7.
+        const chords = [
+          [130.81, 164.81, 196.00, 246.94],
+          [98.00, 123.47, 146.83, 196.00],
+          [110.00, 130.81, 164.81, 196.00],
+          [87.31, 110.00, 130.81, 174.61]
+        ];
+        const melody = [
+          [392.00, 0], [329.63, 1], [293.66, 2], [329.63, 3],
+          [392.00, 0], [440.00, 1], [392.00, 2], [329.63, 3],
+          [349.23, 0], [392.00, 1], [440.00, 2], [392.00, 3],
+          [329.63, 0], [293.66, 1], [261.63, 2], [293.66, 3]
+        ];
+        chords.forEach((chord, barIndex) => {
+          const at = start + barIndex * bar;
+          chord.forEach((frequency, noteIndex) => {
+            scheduleMusicNote(context, frequency, at, bar * 0.96, noteIndex === 0 ? 0.010 : 0.006, "sine");
+          });
+          // Soft, rounded plucks give it a light, curious game-world feel.
+          for (let beatIndex = 0; beatIndex < 4; beatIndex++) {
+            const [frequency] = melody[barIndex * 4 + beatIndex];
+            scheduleMusicNote(context, frequency, at + beatIndex * beat, 0.34, 0.022, "triangle");
+          }
+        });
+        musicLoopTimer = window.setTimeout(scheduleCampusMusicLoop, bar * 4 * 1000 - 120);
+      }
+
       async function startAmbientMusic() {
         const context = getAudioContext();
         if (!context) {
@@ -1063,27 +1170,26 @@
           return;
         }
         if (context.state === "suspended") await context.resume();
-        if (musicOscillators.length) return;
+        if (musicLoopActive) return;
+        musicLoopActive = true;
         musicGain = context.createGain();
         musicGain.gain.setValueAtTime(0.0001, context.currentTime);
-        musicGain.gain.exponentialRampToValueAtTime(0.018, context.currentTime + 1);
+        musicGain.gain.exponentialRampToValueAtTime(0.72, context.currentTime + 1.2);
         musicGain.connect(context.destination);
-        musicOscillators = [130.81, 164.81].map(frequency => {
-          const oscillator = context.createOscillator();
-          oscillator.type = "sine";
-          oscillator.frequency.value = frequency;
-          oscillator.connect(musicGain);
-          oscillator.start();
-          return oscillator;
-        });
+        scheduleCampusMusicLoop();
       }
 
       function stopAmbientMusic() {
-        if (!musicOscillators.length || !audioContext || !musicGain) return;
-        musicGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.15);
-        const oscillators = musicOscillators;
-        musicOscillators = [];
-        window.setTimeout(() => oscillators.forEach(oscillator => oscillator.stop()), 700);
+        if (!musicLoopActive || !audioContext || !musicGain) return;
+        musicLoopActive = false;
+        if (musicLoopTimer) window.clearTimeout(musicLoopTimer);
+        musicLoopTimer = null;
+        const gain = musicGain;
+        gain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
+        window.setTimeout(() => {
+          try { gain.disconnect(); } catch (error) { /* already disconnected */ }
+          if (musicGain === gain) musicGain = null;
+        }, 900);
       }
 
       function saveAudioPreferences() {
@@ -1151,7 +1257,7 @@
         renderKeyboard();
       }
 
-      // Free route: the next building the player hasn't solved yet, counting on from the current level.
+      // Return only the next level in the required sequence.
       function nextUnsolvedBuilding(fromLevel) {
         const ordered = [...buildings].sort((a, b) => a.level - b.level);
         return ordered.find(b => b.level > fromLevel && !unlockedLevels.has(b.level))
@@ -1187,7 +1293,8 @@
             : `You completed Level ${activeBuilding.level} and unlocked this building on your UVic campus map. Your hint inventory is full (${hints}/3).`;
           const nextButton = document.getElementById("win-next-button");
           const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
-          nextButton.hidden = !nextUnsolved;
+          // The first completion is a small onboarding moment: offer only Map, Trivia, and Passport.
+          nextButton.hidden = !nextUnsolved || activeBuilding.level === 1;
           if (nextUnsolved) nextButton.textContent = `Play next: ${nextUnsolved.name}`;
           openModal(winModal);
         } else {
@@ -1322,6 +1429,13 @@
         openModal(settingsModal);
       });
       document.getElementById("reset-map").addEventListener("click", resetMapProgress);
+      document.getElementById("how-to-play-button").addEventListener("click", () => {
+        closeMenu();
+        // The three-step guide teaches the actual puzzle controls. Open the puzzle view first
+        // so every highlighted target exists and is visible.
+        if (!document.getElementById("game-page").classList.contains("active")) showPage("game");
+        window.setTimeout(() => startTutorialTour(true), 80);
+      });
       document.getElementById("game-help-button").addEventListener("click", () => startTutorialTour(true));
       document.getElementById("tour-next").addEventListener("click", () => {
         if (tourStepIndex === tourSteps.length - 1) finishTutorialTour();
@@ -1369,8 +1483,11 @@
       hintButton.addEventListener("click", useHint);
       document.getElementById("swap-button").addEventListener("click", swapPictures);
       document.getElementById("win-map-button").addEventListener("click", () => {
+        const completedBuilding = activeBuilding;
         closeModal(winModal);
         showPage("map");
+        // Return the avatar to the milestone the player just completed.
+        if (completedBuilding) travelToBuilding(completedBuilding);
       });
       document.getElementById("win-next-button").addEventListener("click", () => {
         closeModal(winModal);
