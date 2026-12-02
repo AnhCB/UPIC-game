@@ -1294,7 +1294,7 @@
           const nextButton = document.getElementById("win-next-button");
           const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
           // Level 1 is a forced map-onboarding step: the only available action is View in map.
-          nextButton.hidden = !nextUnsolved || activeBuilding.level === 1;
+          nextButton.hidden = !nextUnsolved || activeBuilding.level === 1 || activeBuilding.level >= 8;
           if (nextUnsolved) nextButton.textContent = `Play next: ${nextUnsolved.name}`;
           const winActions = document.querySelector("#win-modal .win-actions");
           if (winActions) {

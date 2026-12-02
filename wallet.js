@@ -623,7 +623,9 @@
       }
       // Trivia is available from the map, but never required to continue.
       const nb = document.getElementById("win-next-button");
-      if (nb && !nb.hidden) nb.textContent = "Play next level →";
+      // Level 8 is the final building: never offer a next-level action.
+      if (nb && b.level >= 8) nb.hidden = true;
+      else if (nb && !nb.hidden) nb.textContent = "Play next level →";
     }, 0);
     if (!collected[b.id]) { collected[b.id] = new Date().toISOString(); saveWallet(); }
     // Play Next Level can unlock several buildings without returning to the map.

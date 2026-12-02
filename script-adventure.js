@@ -1190,7 +1190,7 @@
             : `You completed Level ${activeBuilding.level} and unlocked this building on your UVic campus map. Your hint inventory is full (${hints}/3).`;
           const nextButton = document.getElementById("win-next-button");
           const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
-          nextButton.hidden = !nextUnsolved;
+          nextButton.hidden = !nextUnsolved || activeBuilding.level >= 8;
           if (nextUnsolved) nextButton.textContent = `Play next: ${nextUnsolved.name}`;
           openModal(winModal);
         } else {

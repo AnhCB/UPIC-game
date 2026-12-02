@@ -636,7 +636,9 @@
       }
       // Checkpoint due: tell the player before they press Next (the gate then shows the questions).
       const nb = document.getElementById("win-next-button");
-      if (checkpointOwed() && nb && !nb.hidden) nb.textContent = "🧠 Trivia checkpoint, then next level";
+      // Level 8 is the final building: never offer a next-level action.
+      if (nb && b.level >= 8) nb.hidden = true;
+      else if (checkpointOwed() && nb && !nb.hidden) nb.textContent = "🧠 Trivia checkpoint, then next level";
     }, 0);
     if (!collected[b.id]) { collected[b.id] = new Date().toISOString(); saveWallet(); }
     // Play Next Level can unlock several buildings without returning to the map.
