@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d70">
   <title>U-pic — A UVic campus word game</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=checkpoint-6">
+  <link rel="stylesheet" href="wallet.css?v=avatar-shop-2">
 </head>
 <body>
   <div class="app">
@@ -112,7 +113,7 @@
               </button>
             </div>
             <div class="campus-map" id="campus-map">
-              <img class="campus-map-art" src="assets/campus-map-hd.png" alt="Illustrated UVic campus map with Ring Road and eight campus buildings">
+              <img class="campus-map-art" src="campus-map-uvic-v2.png" onerror="this.onerror=null;this.src='assets/campus-map-hd.png'" alt="Colourful illustrated UVic campus map with Ring Road, the Quad, eight buildings, and Indigenous art">
               <div class="map-count" aria-label="Buildings unlocked">
                 <div class="map-count-summary">
                   <span class="map-count-icon" aria-hidden="true"></span>
@@ -192,9 +193,17 @@
     <div class="modal-card">
       <button class="modal-close" type="button" aria-label="Close building details">×</button>
       <div class="modal-icon" id="building-modal-icon" aria-hidden="true">📚</div>
+      <div id="building-modal-image-wrap" class="building-modal-image-wrap" hidden>
+        <img id="building-modal-image" class="building-modal-image" alt="">
+        <a id="building-modal-credit" class="building-modal-credit" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
       <p class="eyebrow" id="building-modal-label" style="justify-content:center; margin-bottom:10px">Building details</p>
       <h2 id="building-modal-title">McPherson Library</h2>
       <p id="building-modal-copy">A welcoming place to read, research, study, and discover something new. Your first campus landmark is now on the map!</p>
+      <section class="building-modal-gallery-section" aria-label="Campus life photos">
+        <h3>Campus life</h3>
+        <div class="building-modal-gallery" id="building-modal-gallery"></div>
+      </section>
       <ul class="building-facts" id="building-modal-facts"></ul>
       <button class="button gold" type="button" id="modal-done">Lovely, thanks!</button>
     </div>
@@ -249,6 +258,9 @@
     </div>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=checkpoint-6" defer></script>
+  <script src="wallet.js?v=checkpoint-6" defer></script>
+  <script src="discovery.js?v=checkpoint-6" defer></script>
+  <script src="rewards.js?v=avatar-shop-2" defer></script>
 </body>
 </html>

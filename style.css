@@ -509,7 +509,7 @@
     body:has(#map-page.active) .footer { display: none; }
     .map-layout { width: 100%; }
     .map-frame { width: min(100%, 1094px); margin: 0 auto; }
-    .campus-map { position: relative; width: 100%; aspect-ratio: 1094 / 768; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+    .campus-map { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
     .campus-map-art { display: block; width: 100%; height: 100%; object-fit: fill; clip-path: inset(0 .65% 0 0); }
     .map-count { position: absolute; z-index: 4; top: 18.5%; left: .5%; display: flex; width: 17.2%; height: 19%; flex-direction: column; align-items: stretch; justify-content: flex-start; border: 2px solid #28466a; border-radius: 13px; background: #fff; color: var(--navy); font-size: clamp(8px, 1.15vw, 14px); font-weight: 900; text-align: left; }
     .map-count-summary { display: flex; min-height: 0; flex: 0 0 60%; align-items: center; justify-content: center; gap: 5%; padding: 2% 2% 0; }
@@ -529,11 +529,12 @@
     .map-hotspot:not(:disabled):hover { border-color: rgb(255 198 41 / 92%); box-shadow: 0 0 0 3px rgb(255 255 255 / 82%), 0 5px 18px rgb(18 61 112 / 28%); }
     .map-hotspot:focus-visible { z-index: 3; outline: 3px solid #e7a900; outline-offset: 2px; }
     .map-hotspot:disabled { cursor: not-allowed; -webkit-backdrop-filter: grayscale(.8) brightness(1.02); backdrop-filter: grayscale(.8) brightness(1.02); background: rgb(110 119 128 / 6%); }
-    .map-hotspot-label { position: absolute; top: var(--label-top); left: 50%; max-width: 112%; padding: 5px 8px; border: 2px solid #fff; border-radius: 999px; background: #687583; box-shadow: 0 2px 6px rgb(0 0 0 / 25%); color: #fff; font-size: clamp(7px, 1vw, 12px); font-weight: 900; line-height: 1.1; text-align: center; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+    .map-hotspot-label { position: absolute; top: var(--label-top); left: 50%; width: max-content; max-width: min(190px, 38vw); padding: 5px 9px; border: 2px solid #fff; border-radius: 999px; background: #687583; box-shadow: 0 2px 6px rgb(0 0 0 / 25%); color: #fff; font-size: clamp(8px, 1vw, 12px); font-weight: 900; line-height: 1.12; text-align: center; white-space: normal; overflow-wrap: anywhere; transform: translateX(-50%); pointer-events: none; }
     .map-hotspot.playable .map-hotspot-label { background: #2584df; }
     .map-hotspot.unlocked .map-hotspot-label { background: #ffc629; color: var(--navy-deep); }
     .map-hotspot.locked .map-hotspot-label { background: #687583; }
     .map-character { position: absolute; z-index: 5; top: 53%; left: 50%; pointer-events: none; font-size: clamp(24px, 4vw, 42px); line-height: 1; filter: drop-shadow(0 3px 2px rgb(20 35 50 / 35%)); transform: translate(-50%, -50%); transition: left .72s cubic-bezier(.2,.8,.25,1), top .72s cubic-bezier(.2,.8,.25,1); }
+    .map-character img.map-avatar-image { display: block; width: clamp(34px, 5vw, 58px); height: clamp(34px, 5vw, 58px); object-fit: contain; filter: drop-shadow(0 3px 2px rgb(20 35 50 / 35%)); }
     .map-character.walking { animation: characterWalk .2s ease-in-out infinite alternate; }
     @keyframes characterWalk { to { margin-top: -5px; rotate: -7deg; } }
     .map-arrival { display: grid; width: min(100%, 820px); grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; margin: 14px auto 0; padding: 16px 20px; border: 1px solid #dfe8f0; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px rgb(23 49 79 / 8%); }
@@ -945,7 +946,7 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 761px) {
   #map-page.page { padding: 12px 22px 24px; }
   .map-frame { width: min(100%, 960px); }
-  .campus-map { width: 100%; aspect-ratio: 1094 / 768; }
+  .campus-map { width: 100%; aspect-ratio: 3 / 2; }
   .map-count {
     top: 14px; left: 14px; width: 178px; height: auto; min-height: 112px;
     padding: 9px 11px 8px; border-width: 1.5px; border-radius: 14px;
@@ -1105,7 +1106,7 @@ body.modal-open { overflow: hidden; }
   width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
-  aspect-ratio: 1094 / 768 !important;
+  aspect-ratio: 3 / 2 !important;
   overflow: hidden !important;
   border-radius: 18px !important;
   background: #f5f8f1 !important;
@@ -1204,7 +1205,7 @@ body.modal-open { overflow: hidden; }
   #map-page .map-frame {
     position: relative !important; top: auto !important; left: auto !important;
     display: flex !important; flex-direction: column !important; justify-content: flex-start !important;
-    gap: 7px !important; width: min(1094px, calc((100svh - 205px) * 1.424)) !important;
+    gap: 7px !important; width: min(1094px, calc((100svh - 205px) * 1.5)) !important;
     max-width: calc(100vw - 28px) !important; height: 100% !important;
     margin: 0 auto !important; transform: none !important; overflow: visible !important;
   }
@@ -1220,7 +1221,7 @@ body.modal-open { overflow: hidden; }
   #map-page .campus-map {
     position: relative !important; flex: 0 1 auto !important; width: 100% !important;
     height: auto !important; max-height: calc(100svh - 205px) !important;
-    aspect-ratio: 1094 / 768 !important; overflow: hidden !important;
+    aspect-ratio: 3 / 2 !important; overflow: hidden !important;
     border-radius: 14px !important; box-shadow: 0 6px 20px rgb(23 49 79 / 10%) !important;
   }
   #map-page .campus-map-art { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
@@ -1242,7 +1243,7 @@ body.modal-open { overflow: hidden; }
 }
 @media (min-width: 900px) and (max-height: 760px) {
   #map-page.page { padding: 5px 10px !important; }
-  #map-page .map-frame { width: min(1000px, calc((100svh - 175px) * 1.424)) !important; gap: 5px !important; }
+  #map-page .map-frame { width: min(1000px, calc((100svh - 175px) * 1.5)) !important; gap: 5px !important; }
   #map-page .exploration-dock { flex-basis: 39px !important; min-height: 39px !important; }
   #map-page .campus-map { max-height: calc(100svh - 175px) !important; }
   #map-page .map-arrival { padding: 6px 10px !important; }
@@ -1250,7 +1251,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 899px) {
   body:has(#map-page.active) { overflow-y: auto !important; }
   #map-page .map-frame { position: relative !important; width: 100% !important; height: auto !important; }
-  #map-page .campus-map { width: 100% !important; height: auto !important; aspect-ratio: 1094 / 768 !important; }
+  #map-page .campus-map { width: 100% !important; height: auto !important; aspect-ratio: 3 / 2 !important; }
 }
 .treasure-photo-card { overflow: hidden; padding: 0 !important; background: #f1f5f9; }
 .treasure-photo-card img { display: block; width: 100%; height: 116px; object-fit: cover; }
@@ -1288,7 +1289,7 @@ body.modal-open { overflow: hidden; }
   #map-page .map-frame {
     position: relative !important; top: auto !important; left: auto !important;
     display: block !important; flex: 0 0 auto !important;
-    width: min(calc(100vw - 20px), calc((100svh - 76px) * 1.424)) !important;
+    width: min(calc(100vw - 20px), calc((100svh - 76px) * 1.5)) !important;
     height: min(calc(100svh - 76px), calc((100vw - 20px) / 1.424)) !important;
     max-width: none !important; max-height: none !important;
     margin: 0 auto !important; padding: 0 !important;
@@ -1297,7 +1298,7 @@ body.modal-open { overflow: hidden; }
   #map-page .campus-map {
     position: absolute !important; inset: 0 !important;
     display: block !important; width: 100% !important; height: 100% !important;
-    max-height: none !important; aspect-ratio: 1094 / 768 !important;
+    max-height: none !important; aspect-ratio: 3 / 2 !important;
     overflow: hidden !important; border-radius: 12px !important;
   }
   #map-page .campus-map-art {
@@ -1349,7 +1350,7 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 900px) and (max-height: 620px) {
   body:has(#map-page.active) .topbar { flex-basis: 44px !important; height: 44px !important; }
   #map-page .map-frame {
-    width: min(calc(100vw - 16px), calc((100svh - 58px) * 1.424)) !important;
+    width: min(calc(100vw - 16px), calc((100svh - 58px) * 1.5)) !important;
     height: min(calc(100svh - 58px), calc((100vw - 16px) / 1.424)) !important;
   }
   #map-page .map-arrival { bottom: 7px !important; padding: 6px 10px !important; }
@@ -1528,7 +1529,7 @@ body.modal-open { overflow: hidden; }
   inset: auto !important;
   width: 100% !important;
   height: auto !important;
-  aspect-ratio: 1094 / 768 !important;
+  aspect-ratio: 3 / 2 !important;
   flex: 0 0 auto !important;
 }
 #map-page .campus-map-art { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
@@ -1575,7 +1576,7 @@ body.modal-open { overflow: hidden; }
 }
 @media (min-width: 900px) {
   #map-page .map-frame {
-    width: min(calc(100vw - 24px), calc((100svh - 145px) * 1.424)) !important;
+    width: min(calc(100vw - 24px), calc((100svh - 145px) * 1.5)) !important;
     height: auto !important;
     max-height: none !important;
   }
@@ -1741,4 +1742,190 @@ body.modal-open { overflow: hidden; }
     font-size: 7px !important;
   }
   #map-page .map-legend-icon { width: 9px !important; height: 9px !important; flex-basis: 9px !important; }
+}
+
+
+/* Real-life building photos */
+.building-photo-card { outline: 2px solid rgba(234, 185, 67, 0.45); }
+.clue-credit {
+  display:block;
+  margin-top:6px;
+  font-size:11px;
+  color:#5f6f86;
+  text-decoration:none;
+}
+.clue-credit:hover { text-decoration:underline; }
+.building-modal-image-wrap {
+  margin: 8px auto 14px;
+  text-align: center;
+}
+.building-modal-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 8px 24px rgba(17, 39, 69, 0.12);
+}
+.building-modal-credit {
+  display:inline-block;
+  margin-top:8px;
+  font-size:12px;
+  color:#5f6f86;
+  text-decoration:none;
+}
+.building-modal-credit:hover { text-decoration: underline; }
+
+
+/* Updated illustrated U-PIC campus map (3:2 artwork). Keep only compact
+   level-number markers over building hotspots; building names stay off-map. */
+#map-page .campus-map { aspect-ratio: 3 / 2 !important; }
+#map-page .campus-map-art { object-fit: fill !important; }
+#map-page .map-count { display: none !important; }
+#map-page .map-hotspot-label {
+  position: absolute;
+  top: 50% !important;
+  left: 50% !important;
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 3vw, 36px);
+  height: clamp(25px, 3vw, 36px);
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ffc629;
+  box-shadow: 0 2px 7px rgb(13 37 64 / 38%), 0 0 0 2px #12345a;
+  color: #12345a;
+  font-size: clamp(12px, 1.35vw, 17px);
+  font-weight: 950;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#map-page .map-hotspot.playable .map-hotspot-label,
+#map-page .map-hotspot.locked .map-hotspot-label {
+  background: #fff8df;
+  color: #12345a;
+}
+#map-page .map-hotspot.unlocked .map-hotspot-label {
+  background: #ffc629;
+  color: #102e50;
+}
+@media (max-width: 600px) {
+  #map-page .map-hotspot-label {
+    width: 23px;
+    height: 23px;
+    font-size: 11px;
+    border-width: 1.5px;
+  }
+}
+
+/* Map label repair: keep the text outside the building illustration and
+   size it as a readable pill instead of forcing long names into a circle. */
+#map-page .map-hotspot-label {
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+  left: 50% !important;
+  display: block !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: min(132px, 28vw) !important;
+  height: auto !important;
+  padding: 4px 8px !important;
+  border: 2px solid #fff !important;
+  border-radius: 999px !important;
+  background: #fff8df !important;
+  box-shadow: 0 2px 7px rgb(13 37 64 / 35%), 0 0 0 1px #12345a !important;
+  color: #12345a !important;
+  font-size: clamp(8px, .9vw, 11px) !important;
+  font-weight: 950 !important;
+  line-height: 1.12 !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+  text-shadow: none !important;
+  transform: translate(-50%, 0) !important;
+  pointer-events: none !important;
+}
+#map-page .map-hotspot.unlocked .map-hotspot-label {
+  background: #ffc629 !important;
+  color: #102e50 !important;
+}
+@media (max-width: 600px) {
+  #map-page .map-hotspot-label {
+    max-width: 100px !important;
+    padding: 3px 5px !important;
+    font-size: 8px !important;
+  }
+}
+
+
+/* Building information: campus-life photo gallery supplied by the project team. */
+.building-modal-gallery-section {
+  margin: 18px 0 14px;
+  text-align: left;
+}
+.building-modal-gallery-section h3 {
+  margin: 0 0 10px;
+  color: #153c70;
+  font-size: 1rem;
+}
+.building-modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.building-info-photo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1f5fa;
+  border: 1px solid #dce5ef;
+}
+.building-info-photo img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+.building-info-photo figcaption {
+  padding: 7px 8px;
+  color: #30445e;
+  font-size: 11px;
+  line-height: 1.3;
+}
+#trivia-open.trivia-ready {
+  border-color: #239565;
+  box-shadow: 0 0 0 3px rgba(35,149,101,.18);
+  animation: triviaMapPulse 1.5s ease-in-out infinite;
+}
+@keyframes triviaMapPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@media (max-width: 560px) {
+  .building-modal-gallery { grid-template-columns: 1fr; }
+  .building-info-photo img { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #trivia-open.trivia-ready { animation: none; }
+}
+
+
+/* Optional trivia action on the level-complete reward modal. */
+.wallet-win-trivia {
+  border: 2px solid #e2b83f;
+  color: #173b68;
+  background: #fff9e8;
+}
+.wallet-win-trivia:hover {
+  background: #fff0c2;
 }

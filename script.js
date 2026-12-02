@@ -1,6 +1,6 @@
 (() => {
       "use strict";
-      const progressStorageKey = "u-pic-unlocked-levels";
+      const progressStorageKey = "u-pic-unlocked-levels-clockwise-v1"; // levels renumbered clockwise after alpha playtest
       const progressInitKey = "u-pic-level-progression-v3";
       const legacyStorageKey = "u-pic-mcpherson-unlocked";
       const audioStorageKey = "u-pic-audio-settings";
@@ -95,64 +95,92 @@
         image: `assets/clues/${topic}-${index + 1}.svg`,
         caption
       }));
+      const realBuildingPhoto = (image, caption, credit, source) => ({ image, caption, credit, source });
       const buildings = [
         {
-          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 68, top: 41, width: 21, height: 16, labelTop: 63,
+          level: 1, id: "mcpherson", name: "McPherson Library", icon: "📚", left: 65.9, top: 40.6, width: 13.1, height: 14.1, labelTop: 92,
           answer: "reading",
-          clues: clue([11954964, 9158359, 40249095, 9572525, 6550123, 15361558, 10803232, 9572569], ["Reading in a library", "Reading a book", "A quiet library", "Students reading", "Reading beside bookshelves", "People reading together", "Reading in a vintage library", "Reading in a library"] ),
+          answers: ["reading"],
+          clues: clue([3837409, 20646145, 11364195, 31851157, 15166918, 9490406, 6609350, 6549591], ["A newspaper beside a tea set", "A newspaper review", "A folded newspaper", "A notebook beside the morning paper", "A person following the news", "A hand following a page", "A reader among library shelves", "Reading under a desk lamp"] ),
           description: "The McPherson Library is UVic's main library and an important place for study and research. Students can use library collections, research support, study spaces, and resources for their coursework.",
-          facts: ["Books, journals, and digital resources", "Individual and group study", "Research help and learning support"]
+          facts: ["Books, journals, and digital resources", "Individual and group study", "Research help and learning support"],
+          photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_McPherson_Library.jpg?width=900", "Exterior of McPherson Library", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_McPherson_Library.jpg")
         },
         {
-          level: 2, id: "cornett", name: "Cornett Building", icon: "🧠", left: 10, top: 38, width: 24, height: 16, labelTop: 62,
-          answer: "mind",
-          clues: illustratedClues("mind", ["A brain and its thoughts", "A thinking face", "A bright idea", "Solving a problem", "The human brain", "A reflective expression", "An idea taking shape", "A problem-solving grid"]),
+          level: 5, id: "cornett", name: "Cornett Building", icon: "🧠", left: 39.8, top: 24.2, width: 10.7, height: 14.9, labelTop: 82,
+          answer: "psychology",
+          answers: ["psychology"],
+          clues: clue([6192331, 36781260, 38718301, 28492923, 3601097, 14009650, 8378740, 6491957], ["A monochrome brain model", "An optical illusion in a portrait", "A geometric illusion pattern", "A room that challenges perception", "A face showing emotional distress", "A thoughtful expression", "Thoughts represented as a visual concept", "People facing a visual illusion"]),
           description: "The Cornett Building houses academic spaces used by departments in the humanities and social sciences. It is a place where students explore people, behaviour, communication, and ideas.",
-          facts: ["Academic departments and classrooms", "Learning about people and ideas", "Teaching and student study"]
+          facts: ["Academic departments and classrooms", "Learning about people and ideas", "Teaching and student study"],
+          photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-cornett-720x405.jpg", "Exterior of the Cornett Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/cornett.php")
         },
         {
-          level: 3, id: "strong", name: "David Strong Building", icon: "📘", left: 18, top: 22, width: 21, height: 17, labelTop: 61,
-          answer: "study",
-          clues: clue([8199762, 9572464, 5234735, 6549368, 8197511, 37810244, 8423404, 8199160], ["Students studying", "Library study", "Study partners", "Study materials", "Students in a classroom", "Students collaborating", "Classroom discussion", "Students learning together"]),
+          level: 6, id: "strong", name: "David Strong Building", icon: "📘", left: 37.4, top: 14.4, width: 11, height: 9.4, labelTop: 86,
+          answer: "auditorium",
+          answers: ["auditorium"],
+          clues: clue([22863010, 14746411, 34774345, 29708283, 32649676, 34753438, 8197511, 9001997], ["Rows of empty theatre seats", "A cinema-style hall", "A speaker addressing an audience", "A presentation in a large hall", "A conference room with microphones", "A performer facing the seats", "A group presentation space", "A stage prepared for an event"]),
           description: "The David Strong Building is an academic building on UVic's campus. Students use campus learning spaces to attend classes, work on assignments, and meet with classmates.",
-          facts: ["Academic and teaching spaces", "Student learning", "A place to work on coursework"]
+          facts: ["Academic and teaching spaces", "Student learning", "A place to work on coursework"],
+          photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-dsb-720x405.jpg", "Exterior of the David Strong Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/david-strong.php")
         },
         {
-          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 11, top: 56, width: 22, height: 15, labelTop: 59,
-          answer: "teach",
-          clues: clue([8923154, 5212342, 5212337, 8617816, 8923076, 8617967, 8923042, 5212335], ["Teacher in class", "Teaching students", "Classroom lesson", "Guiding learners", "Teacher helping students", "Teacher and students", "Teacher guiding a lesson", "Teacher with learners"]),
+          level: 4, id: "maclaurin", name: "MacLaurin Building", icon: "✏️", left: 29.5, top: 50.8, width: 11.2, height: 12.7, labelTop: 118,
+          answer: "education",
+          answers: ["education"],
+          clues: [
+            { image: "assets/clues/education-1.webp", caption: "Geometric solids used in a lesson" },
+            { image: "assets/clues/education-2.webp", caption: "Equations across a chalkboard" },
+            { image: "assets/clues/education-3.webp", caption: "Alphabet learning pieces" },
+            { image: "assets/clues/education-4.webp", caption: "A lesson taking shape on the board" },
+            { image: "assets/clues/education-5.webp", caption: "A classroom ready for students" },
+            { image: "assets/clues/education-6.webp", caption: "Geometry tools and study supplies" },
+            ...clue([12752023], ["A graduation cap and diploma"]),
+            { image: "assets/clues/education-8.svg", caption: "A globe representing learning around the world" }
+          ],
           description: "The MacLaurin Building is closely associated with education and learning at UVic. It includes spaces used for teaching, studying, and preparing for work in educational settings.",
-          facts: ["Education-related learning", "Teaching and study spaces", "A place for students and instructors"]
+          facts: ["Education-related learning", "Teaching and study spaces", "A place for students and instructors"],
+          photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-maclaurin-720x405.jpg", "Exterior of the MacLaurin Building", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/maclaurin.php")
         },
         {
-          level: 5, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 37, top: 68, width: 23, height: 18, labelTop: 57,
-          answer: "coding",
-          clues: clue([7988086, 12899157, 9553905, 6963944, 6424590, 34803966, 102061, 5483075], ["Writing computer code", "Code on a screen", "Programmer at work", "Computer programming", "Code on a laptop", "Debugging code", "Programming workspace", "Typing code on a laptop"]),
+          level: 3, id: "ecss", name: "Engineering & Computer Science", icon: "💻", left: 48.9, top: 77.3, width: 14.3, height: 18.3, labelTop: 64,
+          answer: "technology",
+          answers: ["technology"],
+          clues: clue([28675583, 2420212, 2881229, 12266915, 4373998, 1624895, 1054397, 4280702], ["Electronic components on a motherboard", "Fiber-optic cables", "Network cables in a server rack", "A tangle of digital connections", "A fiber-optic data device", "Ports and connected cables", "Ethernet connections", "An optical network switch"]),
           description: "The Engineering and Computer Science building supports learning and research in computing and engineering. Students use its academic spaces to work on programming, systems, design, and engineering projects.",
-          facts: ["Computer science and engineering", "Computing labs and academic spaces", "Programming, design, and projects"]
+          facts: ["Computer science and engineering", "Computing labs and academic spaces", "Programming, design, and projects"],
+          photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_ECS_Building.png?width=900", "Exterior of the Engineering & Computer Science building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_ECS_Building.png")
         },
         {
-          level: 6, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 62, top: 65, width: 28, height: 19, labelTop: 65,
-          answer: "science",
-          clues: clue([6129892, 15831835, 3735786, 8442282, 9243743, 9243728, 9243745, 8532849], ["Laboratory microscope", "Scientist at work", "Chemistry experiment", "Scientific research", "Scientists experimenting", "Scientists using a microscope", "Laboratory research", "Scientific experiment"]),
+          level: 2, id: "bob", name: "Bob Wright Centre", icon: "🔬", left: 67.7, top: 62.5, width: 11, height: 14, labelTop: 90,
+          answer: "laboratory",
+          answers: ["laboratory"],
+          clues: clue([3912365, 8392582, 4033020, 4031655, 8392533, 8539895, 10187649, 19728525], ["A sample beneath a microscope", "Glassware and a petri dish", "A researcher examining samples", "A close view through a microscope", "A beaker and dropper", "A pipette used for careful sampling", "Petri dishes arranged for testing", "Bacterial colonies under light"]),
           description: "The Bob Wright Centre is part of UVic's science and research environment. It supports learning and research in areas such as physics and astronomy, with spaces used by students, instructors, and researchers.",
-          facts: ["Science and research spaces", "Learning and collaboration", "Connected with UVic's science community"]
+          facts: ["Science and research spaces", "Learning and collaboration", "Connected with UVic's science community"],
+          photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-bwc-720x405.jpg", "Exterior of the Bob Wright Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/bob-wright-centre-ocean-earth-and-atmospheric-sciences.php")
         },
         {
-          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 40, top: 13, width: 18, height: 16, labelTop: 67,
-          answer: "events",
-          clues: clue([37805464, 7431367, 19234633, 35120738, 9001997, 38756923, 5192291, 13899690], ["Live performance", "Singer with microphone", "Event crowd", "People celebrating", "Stage ready for a performance", "Live concert", "Audience at a concert", "Crowd at a live event"]),
+          level: 7, id: "jcc", name: "Jamie Cassels Centre", icon: "🎤", left: 50.6, top: 7.9, width: 15.1, height: 19, labelTop: 74,
+          answer: "information",
+          answers: ["information"],
+          clues: clue([6928997, 6170191, 8152735, 6077600, 8382613, 10341112, 6812443, 7180485], ["Forms and stationery on a desk", "A person completing a document", "Two people signing paperwork", "A professional organizing records", "A stack of filed documents", "A planner and organized papers", "A staff member explaining a brochure", "People reviewing a brochure together"]),
           description: "The Jamie Cassels Centre is a central campus venue used for a range of university activities and gatherings. Its event spaces help bring students, faculty, and visitors together.",
-          facts: ["Meetings and gatherings", "University events", "A recognizable campus landmark"]
+          facts: ["Meetings and gatherings", "University events", "A recognizable campus landmark"],
+          photo: realBuildingPhoto("https://www.uvic.ca/info/_assets/images/content-main/buildings-jamie-cassels-720x405.jpg", "Exterior of the Jamie Cassels Centre", "Photo: University of Victoria", "https://www.uvic.ca/search/buildings/pages/jamie-cassels-centre.php")
         },
         {
-          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 58, top: 20, width: 18, height: 18, labelTop: 68,
-          answer: "language",
-          clues: illustratedClues("language", ["Letters and speech", "Languages around the world", "A dictionary", "Letters and alphabets", "A conversation", "A world of languages", "Word definitions", "Writing systems"]),
+          level: 8, id: "cle", name: "Clearihue Building", icon: "🌎", left: 59.9, top: 25.6, width: 11.2, height: 14.2, labelTop: 73,
+          answer: "humanities",
+          answers: ["humanities"],
+          clues: clue([29182967, 29684715, 13025638, 3143922, 35870233, 15850552, 12526392, 19109591], ["An antique manuscript in a museum", "Classical marble sculptures", "A contemporary museum sculpture", "A marble statue among columns", "A gallery displaying historical art", "An ancient papyrus scroll", "An old book and manuscript", "A historic museum interior"]),
           description: "Clearihue is associated with humanities teaching at UVic, including language-related learning. Its classrooms and academic spaces support students studying languages, literature, and other humanities subjects.",
-          facts: ["Humanities and language learning", "Classrooms and academic spaces", "Study across cultures and ideas"]
+          facts: ["Humanities and language learning", "Classrooms and academic spaces", "Study across cultures and ideas"],
+          photo: realBuildingPhoto("https://commons.wikimedia.org/wiki/Special:FilePath/UVic_Clearihue_Building.jpg?width=900", "Exterior of the Clearihue Building", "Photo: Thedarkempire · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:UVic_Clearihue_Building.jpg")
         }
       ];
+
+      buildings.sort((a, b) => a.level - b.level);
 
       const campusTrivia = {
         mcpherson: { question: "What is the McPherson Library especially useful for?", choices: ["Study and research", "Athletic training", "Dining services"], answer: 0, fact: "The library offers collections, research support, and study spaces." },
@@ -426,7 +454,7 @@
         const trivia = campusTrivia[building.id];
         const content = document.createElement("div");
         content.className = "trivia-modal-content";
-        content.append(activityText("p", "activity-intro", `Choose the best answer for ${building.name}. Answer correctly to complete the trivia part of today's quest. ${trivia.question}`));
+        content.append(activityText("p", "activity-intro", `Optional campus trivia for ${building.name}. This question is based on the building information you just unlocked. Answer it to learn more and earn rewards; it is not required to continue. ${trivia.question}`));
         const choices = document.createElement("div");
         choices.className = "trivia-choices";
         const feedback = activityText("p", "trivia-feedback", "");
@@ -439,6 +467,16 @@
               feedback.className = "trivia-feedback correct";
               dailyQuestState.triviaAnswered = true;
               updateDailyQuestProgress();
+              // Keep map trivia and top-bar trivia rewards/progress in sync.
+              try {
+                const doneKey = "u-pic-building-trivia-done-v1";
+                const done = JSON.parse(localStorage.getItem(doneKey) || "[]");
+                if (Array.isArray(done) && !done.includes(building.id)) {
+                  done.push(building.id);
+                  localStorage.setItem(doneKey, JSON.stringify(done));
+                }
+              } catch (error) { /* trivia still works for this session */ }
+              document.dispatchEvent(new CustomEvent("upic:trivia-correct", { detail: { building } }));
               choices.querySelectorAll("button").forEach(option => option.disabled = true);
             } else {
               feedback.textContent = "Not quite — try again!";
@@ -526,7 +564,7 @@
           const rawHints = localStorage.getItem(hintStorageKey);
           if (rawHints !== null) {
             const savedHints = Number(rawHints);
-            if (Number.isInteger(savedHints) && savedHints >= 0 && savedHints <= 3) hints = savedHints;
+            if (Number.isInteger(savedHints) && savedHints >= 0 && savedHints <= 5) hints = savedHints; // up to 5 with trivia bonus hints
           }
           const savedExploration = JSON.parse(localStorage.getItem(exploredStorageKey) || "[]");
           if (Array.isArray(savedExploration)) {
@@ -560,26 +598,50 @@
       loadHintState();
       loadEngagementState();
 
+      // Rotating answers (playtest: puzzles felt too easy once you knew the word). Each building has
+      // several words that fit its pictures; a different one is picked each time the level is played.
+      const lastAnswerKey = "u-pic-last-answer-v1";
+      function pickAnswer(building) {
+        const pool = building.answers && building.answers.length ? building.answers : [building.answer];
+        let last = {};
+        try { last = JSON.parse(localStorage.getItem(lastAnswerKey) || "{}") || {}; } catch (e) { last = {}; }
+        const options = pool.filter(word => word !== last[building.id]);
+        const choice = (options.length ? options : pool)[Math.floor(Math.random() * (options.length || pool.length))];
+        last[building.id] = choice;
+        try { localStorage.setItem(lastAnswerKey, JSON.stringify(last)); } catch (e) { /* session only */ }
+        return choice;
+      }
+
       function answer() {
         return activeBuilding.answer;
       }
 
       function pickClues(building, setIndex = 0) {
-        // Each building has eight curated photos. Show one set of four at a time.
-        const start = setIndex * 4;
-        return shuffled(building.clues.slice(start, start + 4));
+        // Playtest fix: draw a fresh random mix of the eight curated photos each time (and on every swap),
+        // avoiding the photos currently on screen, instead of two fixed sets of four.
+        const onScreen = new Set((typeof displayedClues !== "undefined" && displayedClues ? displayedClues : []).map(clue => clue.image));
+        const fresh = building.clues.filter(clue => !onScreen.has(clue.image));
+        const pool = fresh.length >= 3 ? fresh : building.clues;
+        const count = building.photo ? 3 : 4;
+        const set = shuffled(pool).slice(0, count);
+        if (building.photo) set.push(building.photo); // keep one real building photo in every set
+        return shuffled(set);
       }
+
 
       function startLevel(level) {
         const building = buildings.find(item => item.level === level);
         const highestUnlocked = Math.max(0, ...unlockedLevels);
-        if (!building || (level > highestUnlocked + 1 && !unlockedLevels.has(level))) {
+        // Free route (playtest upgrade): any building can be played in any order.
+        if (!building) {
           console.warn(`U-pic cannot start locked Level ${level}.`);
           return;
         }
+        // Campus trivia is optional and never blocks starting another level.
         activeBuilding = building;
         selectedMapBuilding = building;
         levelSolved = false;
+        building.answer = pickAnswer(building);
         // Hints carry over between levels. The player starts with 3 on a fresh game.
         userLetters = Array(answer().length).fill("");
         hintedLetters = Array(answer().length).fill("");
@@ -587,7 +649,7 @@
         displayedClueSet = 0;
         displayedClues = pickClues(building, displayedClueSet);
         const swapButton = document.getElementById("swap-button");
-        swapButton.textContent = "⟳ Swap to photos 5–8";
+        swapButton.textContent = "⟳ Swap pictures";
         setStatus("", "");
         createKeyboard();
         document.getElementById("level-badge").setAttribute("aria-label", `Level ${building.level}`);
@@ -603,9 +665,18 @@
         const playButton = document.getElementById("map-play-button");
         const detailsButton = document.getElementById("map-details-button");
         if (!building) {
-          eyebrow.textContent = "Your campus adventure";
-          title.textContent = "Ready to explore?";
-          copy.textContent = "Choose Level 1 and your campus guide will walk there. You can play after they arrive.";
+          const doneCount = unlockedLevels.size;
+          if (doneCount >= buildings.length) {
+            eyebrow.textContent = "Campus complete";
+            title.textContent = "🎓 Congratulations on completing the map!";
+            // playful voice (playtest upgrade)
+            copy.textContent = "You officially know campus better than some upper-year students. Tap any building to revisit it or replay a level.";
+          } else {
+            const nextLevel = Math.max(0, ...unlockedLevels) + 1;
+            eyebrow.textContent = "Your campus adventure";
+            title.textContent = doneCount ? `${doneCount} of ${buildings.length} buildings unlocked` : "Ready to explore?";
+            copy.textContent = `Pick any building to play next${doneCount ? "" : " (Level " + nextLevel + " is a good place to start)"}. Your campus guide will walk there.`;
+          }
           playButton.hidden = true;
           detailsButton.hidden = true;
           document.getElementById("treasure-search-button").hidden = true;
@@ -621,7 +692,7 @@
             ? building.description
             : `🔒 Building information is locked. Solve the ${building.name} picture puzzle to reveal its description and facts.`;
         const nextPlayableLevel = Math.max(0, ...unlockedLevels) + 1;
-        const canPlay = unlockedLevels.has(building.level) || building.level === nextPlayableLevel;
+        const canPlay = true; // free route: every building is playable
         playButton.textContent = unlockedLevels.has(building.level)
           ? `▶  Replay Level ${building.level}`
           : `▶  Play Level ${building.level}`;
@@ -747,6 +818,7 @@
         displayedClues.forEach((clue, index) => {
           const card = document.createElement("div");
           card.className = "clue-card";
+          if (clue.credit) card.classList.add("building-photo-card");
           card.setAttribute("role", "img");
           card.setAttribute("aria-label", clue.caption);
           const photo = document.createElement("img");
@@ -768,6 +840,17 @@
           caption.className = "clue-caption";
           caption.textContent = clue.caption;
           card.appendChild(caption);
+          if (clue.credit) {
+            const credit = document.createElement(clue.source ? "a" : "span");
+            credit.className = "clue-credit";
+            credit.textContent = clue.credit;
+            if (clue.source) {
+              credit.href = clue.source;
+              credit.target = "_blank";
+              credit.rel = "noopener noreferrer";
+            }
+            card.appendChild(credit);
+          }
           grid.appendChild(card);
         });
         renderSlots();
@@ -813,7 +896,7 @@
           return counts;
         }, {});
         const distractorPool = [..."abcdefghijklmnopqrstuvwxyz"].filter(letter => !requiredCounts[letter]);
-        const distractors = shuffled(distractorPool).slice(0, 5);
+        const distractors = shuffled(distractorPool).slice(0, Math.min(10, 2 + activeBuilding.level)); // playtest fix: later levels add more decoy letters
         keyboardTiles = shuffled([...answerLetters, ...distractors]);
         const availableCounts = keyboardTiles.reduce((counts, letter) => {
           counts[letter] = (counts[letter] || 0) + 1;
@@ -873,6 +956,7 @@
           console.warn("U-pic could not clear saved progress; the map is reset for this session only.", error);
         }
         unlockedLevels.clear();
+        document.dispatchEvent(new CustomEvent("upic:reset"));
         exploredRewardBuildings.clear();
         foundTreasures.clear();
         dailyQuestState = { date: todayKey(), visited: [], treasureFound: false, triviaAnswered: false, rewardClaimed: false };
@@ -886,7 +970,7 @@
         keyboardSelections = Array(answer().length).fill(null);
         displayedClueSet = 0;
         displayedClues = pickClues(activeBuilding, displayedClueSet);
-        document.getElementById("swap-button").textContent = "⟳ Swap to photos 5–8";
+        document.getElementById("swap-button").textContent = "⟳ Swap pictures";
         selectedMapBuilding = null;
         window.clearTimeout(travelTimer);
         travelSequence += 1;
@@ -906,7 +990,7 @@
         const nextPlayableLevel = Math.max(0, ...unlockedLevels) + 1;
         buildings.forEach(building => {
           const isUnlocked = unlockedLevels.has(building.level);
-          const isPlayable = building.level === nextPlayableLevel && !isUnlocked;
+          const isPlayable = !isUnlocked; // free route: every locked building is playable
           const button = document.createElement("button");
           button.type = "button";
           const hasExplorationReward = exploredRewardBuildings.has(building.id);
@@ -930,16 +1014,17 @@
           button.addEventListener("pointerleave", event => {
             if (event.pointerType === "mouse") button.style.scale = "";
           });
-          const label = document.createElement("span");
-          label.className = "map-hotspot-label";
-          label.textContent = hasExplorationReward
-            ? `✓ ${building.name}`
-            : isUnlocked ? building.name : isPlayable ? `▶ Level ${building.level}` : `🔒 Level ${building.level}`;
-          button.appendChild(label);
+          // Locked buildings show their level. Once unlocked, reveal the building name.
+          const levelMarker = document.createElement("span");
+          levelMarker.className = "map-hotspot-label";
+          levelMarker.textContent = isUnlocked ? building.name : `Level ${building.level}`;
+          levelMarker.setAttribute("aria-hidden", "true");
+          button.appendChild(levelMarker);
           button.addEventListener("click", () => travelToBuilding(building));
           mapNodes.appendChild(button);
         });
         updateProgress();
+        document.dispatchEvent(new CustomEvent("upic:maprender"));
       }
 
       function getAudioContext() {
@@ -1021,9 +1106,18 @@
         menuToggle.setAttribute("aria-label", "Open menu");
       }
 
+      const slotHelp = document.getElementById("slot-help");
+      const slotHelpDefault = slotHelp ? slotHelp.textContent : "";
       function setStatus(message, kind) {
         status.textContent = message;
         status.className = "status-message" + (kind ? " " + kind : "");
+        // Show guess feedback right under the letter slots too, so it's visible without scrolling on phones.
+        if (slotHelp) {
+          const showHere = kind === "near" || kind === "error";
+          slotHelp.textContent = showHere ? message : slotHelpDefault;
+          slotHelp.classList.toggle("guess-feedback", showHere);
+          slotHelp.classList.toggle("near", kind === "near");
+        }
       }
 
       function resetEnteredLetters() {
@@ -1057,23 +1151,32 @@
         renderKeyboard();
       }
 
+      // Free route: the next building the player hasn't solved yet, counting on from the current level.
+      function nextUnsolvedBuilding(fromLevel) {
+        const ordered = [...buildings].sort((a, b) => a.level - b.level);
+        return ordered.find(b => b.level > fromLevel && !unlockedLevels.has(b.level))
+          || ordered.find(b => !unlockedLevels.has(b.level))
+          || null;
+      }
+      let checkingGuess = false;
       function submitAnswer() {
-        if (levelSolved) return;
+        if (levelSolved || checkingGuess) return;
         const solution = answer();
         const guess = solution.split("").map((letter, index) => hintedLetters[index] || userLetters[index]).join("");
         if (guess.length !== solution.length || guess.split("").some(letter => !letter)) {
           setStatus("Fill in all the letters before you submit.", "error");
           return;
         }
-        if (guess === solution) {
+        // Another word from this building's list that fits the same slots also counts.
+        if (guess === solution || (activeBuilding.answers || []).includes(guess)) {
           unlockedLevels.add(activeBuilding.level);
           levelSolved = true;
           const hintsBeforeReward = hints;
-          hints = Math.min(3, hints + 1);
+          hints = Math.max(hints, Math.min(3, hints + 1)); // never removes trivia bonus hints
           const earnedHint = hints > hintsBeforeReward;
           saveHintState();
-          playTone(880, 0.3);
           saveProgress();
+          document.dispatchEvent(new CustomEvent("upic:unlock", { detail: { building: activeBuilding } }));
           renderPuzzle();
           renderMap();
           selectedMapBuilding = activeBuilding;
@@ -1083,15 +1186,33 @@
             ? `You completed Level ${activeBuilding.level} and unlocked this building on your UVic campus map. You earned 1 bonus hint! You now have ${hints} hint${hints === 1 ? "" : "s"}.`
             : `You completed Level ${activeBuilding.level} and unlocked this building on your UVic campus map. Your hint inventory is full (${hints}/3).`;
           const nextButton = document.getElementById("win-next-button");
-          nextButton.hidden = activeBuilding.level === buildings.length;
-          nextButton.textContent = `Play Level ${activeBuilding.level + 1}`;
+          const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
+          nextButton.hidden = !nextUnsolved;
+          if (nextUnsolved) nextButton.textContent = `Play next: ${nextUnsolved.name}`;
           openModal(winModal);
         } else {
-          resetEnteredLetters();
-          setStatus("Not quite — your letters are cleared. Try another combination.", "error");
+          // Near-miss feedback (playtest finding): show which letters are already in the right spot
+          // before clearing, so good reasoning is rewarded instead of looking like any wrong answer.
+          const rightSpots = solution.split("").map((letter, index) => guess[index] === letter);
+          const rightCount = rightSpots.filter(Boolean).length;
+          const total = solution.length;
+          let message;
+          if (rightCount === 0) message = "Not quite. Even fourth-years get lost sometimes! None of those letters are in the right spot, so try a different word.";
+          else if (rightCount >= Math.ceil(total / 2)) message = `So close! ${rightCount} of ${total} letters are in the right spot. Keep the same idea and try again.`;
+          else message = `Not quite, but ${rightCount} of ${total} letters ${rightCount === 1 ? "is" : "are"} in the right spot. Try again.`;
+          setStatus(message, rightCount >= Math.ceil(total / 2) ? "near" : "error");
+          checkingGuess = true;
+          [...slots.children].forEach((slot, index) => slot.classList.add(rightSpots[index] ? "right-spot" : "wrong-spot"));
+          keyboard.classList.add("checking");
           const shell = document.querySelector("#game-page .game-shell");
           shell.classList.remove("wrong-answer");
           window.requestAnimationFrame(() => shell.classList.add("wrong-answer"));
+          window.setTimeout(() => {
+            checkingGuess = false;
+            keyboard.classList.remove("checking");
+            if (levelSolved) return;
+            resetEnteredLetters();
+          }, 1500);
         }
       }
 
@@ -1101,10 +1222,10 @@
         displayedClues = pickClues(activeBuilding, displayedClueSet);
         resetEnteredLetters();
         const swapButton = document.getElementById("swap-button");
-        swapButton.textContent = displayedClueSet === 0 ? "⟳ Swap to photos 5–8" : "⟳ Swap to photos 1–4";
+        swapButton.textContent = "⟳ Swap pictures";
         playTone(440);
         renderPuzzle();
-        setStatus(displayedClueSet === 1 ? "Showing the other four photos (5–8). The answer stays the same." : "Back to the first four photos (1–4). The answer stays the same.", "");
+        setStatus("New pictures! The answer stays the same.", "");
       }
 
       function openModal(modal) {
@@ -1127,6 +1248,47 @@
         document.getElementById("building-modal-icon").textContent = building.icon;
         document.getElementById("building-modal-title").textContent = building.name;
         document.getElementById("building-modal-copy").textContent = building.description;
+        const modalImageWrap = document.getElementById("building-modal-image-wrap");
+        const modalImage = document.getElementById("building-modal-image");
+        const modalCredit = document.getElementById("building-modal-credit");
+        if (building.photo) {
+          modalImageWrap.hidden = false;
+          modalImage.src = building.photo.image;
+          modalImage.alt = building.photo.caption;
+          modalCredit.textContent = building.photo.credit || "";
+          if (building.photo.source) {
+            modalCredit.href = building.photo.source;
+            modalCredit.hidden = false;
+          } else {
+            modalCredit.removeAttribute("href");
+            modalCredit.hidden = !building.photo.credit;
+          }
+        } else {
+          modalImageWrap.hidden = true;
+          modalImage.removeAttribute("src");
+          modalImage.alt = "";
+          modalCredit.textContent = "";
+          modalCredit.hidden = true;
+          modalCredit.removeAttribute("href");
+        }
+        const gallery = document.getElementById("building-modal-gallery");
+        const galleryPhotos = [
+          { src: "assets/building-info/campus-event-planning.webp", alt: "Students organizing a campus event at a registration table", caption: "Campus events and activities" },
+          { src: "assets/building-info/students-sharing-ideas.webp", alt: "Two students sharing ideas while looking at a tablet", caption: "Students learning together" },
+          { src: "assets/building-info/campus-news.webp", alt: "A student reading a newspaper", caption: "Campus news and information" }
+        ];
+        gallery.replaceChildren(...galleryPhotos.map(photo => {
+          const figure = document.createElement("figure");
+          figure.className = "building-info-photo";
+          const image = document.createElement("img");
+          image.src = photo.src;
+          image.alt = photo.alt;
+          image.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = photo.caption;
+          figure.append(image, caption);
+          return figure;
+        }));
         const facts = document.getElementById("building-modal-facts");
         facts.replaceChildren(...building.facts.map(fact => {
           const item = document.createElement("li");
@@ -1212,7 +1374,8 @@
       });
       document.getElementById("win-next-button").addEventListener("click", () => {
         closeModal(winModal);
-        startLevel(activeBuilding.level + 1);
+        const nextUnsolved = nextUnsolvedBuilding(activeBuilding.level);
+        if (nextUnsolved) startLevel(nextUnsolved.level);
       });
       document.getElementById("map-play-button").addEventListener("click", () => {
         if (selectedMapBuilding) startLevel(selectedMapBuilding.level);
@@ -1257,6 +1420,61 @@
         }
         if (buildingModal.classList.contains("open") || winModal.classList.contains("open") || settingsModal.classList.contains("open") || tourBackdrop.classList.contains("open")) return;
       });
+
+      // Playtest fix: laptop players can type answers on their physical keyboard.
+      document.addEventListener("keydown", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (!document.getElementById("game-page").classList.contains("active")) return;
+        if (document.querySelector(".building-modal.open, .win-modal.open, #activity-modal.open, .wallet-modal.open") || tourBackdrop.classList.contains("open")) return;
+        if (levelSolved) return;
+        const key = event.key.toLowerCase();
+        if (/^[a-z]$/.test(key)) {
+          const index = keyboardTiles.findIndex((letter, i) => letter === key && !keyboardSelections.includes(i));
+          if (index >= 0) { event.preventDefault(); selectKeyboardKey(index); }
+          else setStatus(`There's no "${key.toUpperCase()}" tile left for this word.`, "");
+        } else if (event.key === "Backspace") {
+          let last = -1;
+          userLetters.forEach((letter, i) => { if (letter && !hintedLetters[i]) last = i; });
+          if (last >= 0) {
+            event.preventDefault();
+            userLetters[last] = "";
+            keyboardSelections[last] = null;
+            setStatus("", "");
+            renderSlots();
+            renderKeyboard();
+          }
+        }
+      });
+
+      // Small API used by wallet.js (Campus Wallet, grey map reveal, celebrations).
+      window.UPic = {
+        buildings,
+        isUnlocked: level => unlockedLevels.has(level),
+        unlockedCount: () => unlockedLevels.size,
+        effectsOn: () => audioPreferences.effects,
+        audio: () => getAudioContext(),
+        openBuilding,
+        openModal,
+        closeModal,
+        showPage,
+        closeMenu,
+        trivia: campusTrivia,
+        hintCount: () => hints,
+        addHint: (max = 3) => {
+          if (hints >= max) return false;
+          hints += 1;
+          saveHintState();
+          document.getElementById("hint-count").textContent = String(hints);
+          document.getElementById("header-hint-count").textContent = String(hints);
+          hintButton.disabled = hints <= 0;
+          return true;
+        },
+        openActivityModal,
+        activityText,
+        travelTo: building => travelToBuilding(building),
+        nextUnsolved: fromLevel => nextUnsolvedBuilding(fromLevel),
+        startLevel: level => startLevel(level)
+      };
 
       activeBuilding = buildings[0];
       userLetters = Array(answer().length).fill("");
