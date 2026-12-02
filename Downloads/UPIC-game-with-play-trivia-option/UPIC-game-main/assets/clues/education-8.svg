@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<rect width="900" height="600" fill="#eaf2f4"/>
+<circle cx="450" cy="300" r="190" fill="#4b9fc5" stroke="#245b78" stroke-width="12"/>
+<path d="M365 128 C300 180 315 220 350 245 L335 290 380 320 370 375 420 430 450 485 480 430 470 365 515 325 505 270 555 230 525 180 480 145Z" fill="#79b77a" stroke="#376d51" stroke-width="8"/>
+<path d="M450 110 C350 190 350 410 450 490 M450 110 C550 190 550 410 450 490 M270 300 H630 M300 220 H600 M300 380 H600" fill="none" stroke="#d7eef3" stroke-width="8" opacity=".9"/>
+<path d="M450 70 L450 530 M220 300 H680" stroke="#245b78" stroke-width="4" opacity=".45"/>
+<text x="450" y="555" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#245b78">WORLD OF LEARNING</text>
+</svg>
